@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin — DIZO Photos</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#0b5ed7;--muted:#98a0b3}
+    body{font-family:Segoe UI,Roboto,Arial;margin:1rem;background:#f6f8fb;color:#0f1724}
+    .card{background:#fff;border-radius:10px;padding:1rem;box-shadow:0 8px 30px rgba(15,23,36,0.06);margin-bottom:1rem}
+    h1{margin-bottom:0.5rem}
+    section{margin-top:1rem}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:0.5rem;border:1px solid #eee;text-align:left}
+    button{padding:0.4rem 0.6rem;border-radius:6px;border:0;background:var(--accent);color:#fff}
+    .muted{color:var(--muted)}
+    .controls{display:flex;gap:0.5rem;align-items:center;margin-bottom:0.5rem}
+    .toast{position:fixed;right:1rem;bottom:1rem;padding:0.6rem 0.9rem;border-radius:8px;color:#fff;box-shadow:0 8px 24px rgba(2,6,23,0.2);display:none}
+    .toast.success{background:linear-gradient(90deg,#2ecc71,#27ae60)}
+    .toast.error{background:linear-gradient(90deg,#ff5f6d,#ff3b3b)}
+  </style>
+</head>
+<body>
+  <h1>Admin Panel</h1>
+  <div id="login-area" class="card">
+    <h2>Admin Login</h2>
+    <form id="login-form">
+      <label>Username <input id="admin-user" name="user" required></label><br>
+      <label>Password <input id="admin-pass" name="pass" type="password" required></label><br>
+      <button type="submit">Login</button>
+    </form>
+    <div id="login-msg"></div>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="card controls">
+      <button id="refreshTokenBtn">Refresh Token</button>
+      <button id="logoutBtn">Logout</button>
+      <div style="margin-left:auto;font-weight:600" id="adminUserLabel"></div>
+    </div>
+    <section>
+      <h2>Bookings</h2>
+      <div>
+        Search: <input id="q" placeholder="name,email or message">
+        <button id="searchBtn">Search</button>
+        <button id="delSelectedBookings">Delete selected</button>
+      </div>
+      <div id="bookings-area" class="card">Loading…</div>
+      <div>
+        Page: <button id="prevPage">Prev</button> <span id="pageInfo">1</span> <button id="nextPage">Next</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Uploads</h2>
+      <div>
+        <button id="delSelectedUploads">Delete selected</button>
+      </div>
+      <div id="uploads-area" class="card">Loading…</div>
+    </section>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
